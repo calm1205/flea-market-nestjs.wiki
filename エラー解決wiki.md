@@ -37,13 +37,24 @@ Error: /usr/src/app/node_modules/bcrypt/lib/binding/napi-v3/bcrypt_lib.node: inv
 
 macOS上でインストールしたbcryptはdocker上で動かない。
 
-解決策としてはdocker上でbcryptをインストール。
+### 解決策
+
+1. localでbcryptをアンインストール
+2. docker上でbcryptをインストール
+3. .dockerignoreを作成しnode_modulesを追記
 
 ```bash
 docker compose exec node bash
 # npm install --save bcrypt
 # npm install --save-dev @types/bcrypt
+# touch .dockerignore
 ```
+
+.dockerignore
+```
+node_modules
+```
+
 
 
 
