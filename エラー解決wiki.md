@@ -55,7 +55,17 @@ docker compose exec node bash
 node_modules
 ```
 
+## typeormのschema変更をmigrationで検知できない
 
+```bash
+root@377e229d526d:/usr/src/app# npx typeorm migration:generate -n add_relation
+No changes in database schema were found - cannot generate a migration. To create a new empty migration use "typeorm migration:create" command
+```
 
+### 解決策
+ビルドが必要
 
+```bash
+npm run build
+```
 
