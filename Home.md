@@ -1,9 +1,50 @@
-## docker on postgresで`select * from user;`のsqlで（1 row）としか表示されない。
+## postgresのselect文で1 row
+`select * from user;`のsqlで（1 row）としか表示されない。
+
 
 postgresにはschemaというdbを区分けするための概念が存在する。
+
 そのため通常は`select * from schema_name.table_name;`としなければならない。
+
 以下のコマンドでschemaを設定することで毎回schemaを指定しなくても良くなる。
 
 ```sql
 set search_path = schema_name;
+select * from item;
 ```
+
+しかし、なぜかテーブル名が`user`の場合は例外なのかschemaをテーブル名の前につけないと検索結果の詳細表示ができない。
+ 
+```
+postgres=# set search_path = public;
+postgres=# select * from user;
+-[ RECORD 1 ]--
+user | postgres
+
+postgres=# select * from public.user;
+-[ RECORD 1 ]----------------------------------
+id       | ab4639e6-9126-4304-9224-b76e789d037d
+username | nick
+password | password
+status   | FREE
+```
+
+## docker on node で bcrypt
+
+```
+Error: /usr/src/app/node_modules/bcrypt/lib/binding/napi-v3/bcrypt_lib.node: invalid ELF header
+```
+
+macOS上でインストールしたbcryptはdocker上で動かない。
+
+解決策としてはdocker上でbcryptをインストール。
+
+```bash
+docker compose exec node bash
+# npm install --save bcrypt
+# npm install --save-dev @types/bcrypt
+```
+
+
+
+
